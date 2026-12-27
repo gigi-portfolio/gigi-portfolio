@@ -19,583 +19,8 @@
 <meta name="twitter:description" content="Photographer · Videographer · Visual storyteller. Based in Batumi, Georgia.">
 <meta name="twitter:image" content="https://gigi-portfolio.github.io/gigi-portfolio/photos/cover.jpg">
 
+<link rel="stylesheet" href="./style.css">
 <script src="https://elfsightcdn.com/platform.js" async></script>
-<style>
-@font-face {
-  font-family: 'BPG LE Studio 04';
-  src: url('./fonts/BPG LE Studio 04.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'BPG LE Studio 04 Caps';
-  src: url('./fonts/bpg-le-studio-04-caps-webfont.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root{
-  --bg:#2f2f37;
-  --panel:#383842;
-  --card:#34343d;
-  --text:#ffffff;
-  --muted:#a6a6b0;
-  --line:#454550;
-  --accent:#4283a4;
-  --warm:#ffffb3;
-  --font-main:'BPG LE Studio 04', Inter, Arial, sans-serif;
-  --font-caps:'BPG LE Studio 04 Caps', Inter, Arial, sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-main);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-
-/* Main headings & primary titles -> bpg-le-studio-04-caps-webfont.ttf */
-h1, h2, h3, .brand, .company-name, .h-role, .current-box-role, .contact-card-value, .social-pill, .gear-name {
-  font-family: var(--font-caps);
-}
-
-/* Subtexts, descriptions, labels, pills, filters -> BPG LE Studio 04.ttf */
-p, .navlinks, .eyebrow, .kicker, .section-note, .work-disclaimer, .filter,
-.company-pill, .company-toggle-right, .company-overlay-btn, .gear-category,
-.gear-desc, .journey-hint, .h-date, .h-org, .h-badge, .current-box-label,
-.current-box-org, .live-pill, .contact-card-label, .footer, .lang-code {
-  font-family: var(--font-main);
-}
-
-/* Fullscreen page loader */
-.page-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s ease,visibility .45s ease}
-.page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-
-/*
-From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/bright-firefox-37
-MIT License, Copyright (c) Li-Deheng (李德恒)
-*/
-.gb-dots-loader{display:flex;justify-content:center;align-items:center;--color:var(--warm);--animation:2s ease-in-out infinite}
-.gb-dots-loader .gb-circle{display:flex;align-items:center;justify-content:center;position:relative;width:20px;height:20px;border:solid 2px var(--color);border-radius:50%;margin:0 10px;background-color:transparent;animation:gb-circle-keys var(--animation)}
-.gb-dots-loader .gb-circle .gb-dot{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background-color:var(--color);animation:gb-dot-keys var(--animation)}
-.gb-dots-loader .gb-circle .gb-outline{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;animation:gb-outline-keys var(--animation)}
-.gb-dots-loader .gb-circle:nth-child(2){animation-delay:.3s}
-.gb-dots-loader .gb-circle:nth-child(3){animation-delay:.6s}
-.gb-dots-loader .gb-circle:nth-child(4){animation-delay:.9s}
-.gb-dots-loader .gb-circle:nth-child(5){animation-delay:1.2s}
-.gb-dots-loader .gb-circle:nth-child(2) .gb-dot{animation-delay:.3s}
-.gb-dots-loader .gb-circle:nth-child(3) .gb-dot{animation-delay:.6s}
-.gb-dots-loader .gb-circle:nth-child(4) .gb-dot{animation-delay:.9s}
-.gb-dots-loader .gb-circle:nth-child(5) .gb-dot{animation-delay:1.2s}
-.gb-dots-loader .gb-circle:nth-child(1) .gb-outline{animation-delay:.9s}
-.gb-dots-loader .gb-circle:nth-child(2) .gb-outline{animation-delay:1.2s}
-.gb-dots-loader .gb-circle:nth-child(3) .gb-outline{animation-delay:1.5s}
-.gb-dots-loader .gb-circle:nth-child(4) .gb-outline{animation-delay:1.8s}
-.gb-dots-loader .gb-circle:nth-child(5) .gb-outline{animation-delay:2.1s}
-@keyframes gb-circle-keys{0%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}100%{transform:scale(1);opacity:1}}
-@keyframes gb-dot-keys{0%{transform:scale(1)}50%{transform:scale(0)}100%{transform:scale(1)}}
-@keyframes gb-outline-keys{0%{transform:scale(0);outline:solid 20px var(--color);outline-offset:0;opacity:1}100%{transform:scale(1);outline:solid 0 transparent;outline-offset:20px;opacity:0}}
-
-/*
-From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/nasty-moth-15
-MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
-*/
-.lang-toggle-cont{--primary:#4283a4;--light:#ffffb3;--dark:#24242b;--gray:#3d3d47;--second:transparent;--knob:26px;--gap:3px;position:relative;z-index:10;display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
-.lang-code{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;user-select:none;transition:color .25s ease}
-.lang-code.is-active{color:var(--warm)}
-.lang-toggle-cont .lang-toggle-input{display:none}
-.lang-toggle-cont .lang-toggle-label{cursor:pointer;position:relative;display:inline-block;padding:3px;width:calc(var(--knob) * 2 + var(--gap) * 2);height:var(--knob);background-color:var(--dark);border:1px solid #5c5c69;border-bottom:0;border-radius:9999px;box-sizing:content-box;transition:all .3s ease-in-out}
-.lang-toggle-label::before{content:"";position:absolute;z-index:-10;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% + 8px);height:calc(100% + 8px);background-color:var(--gray);border:1px solid var(--line);border-bottom:0;border-radius:9999px;transition:all .3s ease-in-out}
-.lang-toggle-label::after{content:"";position:absolute;z-index:-10;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;background-image:radial-gradient(circle at 50% -100%,rgba(66,131,164,.6) 0%,rgba(47,47,55,1) 80%);border-radius:9999px;opacity:.8}
-.lang-toggle-cont .lang-toggle-label .lang-cont-icon{position:relative;display:flex;justify-content:center;align-items:center;width:var(--knob);height:var(--knob);background-image:radial-gradient(circle at 50% 0%,#565663 0%,var(--gray) 100%);border:1px solid #8c8c8c;border-bottom:0;border-radius:9999px;box-shadow:inset 0 -.12rem .12rem var(--primary),inset 0 0 .35rem .45rem var(--second);overflow:clip;transition:transform .3s ease-in-out,border-color .3s ease-in-out,background-image .3s ease-in-out}
-.lang-cont-icon .lang-sparkle{position:absolute;top:50%;left:50%;display:block;width:2px;aspect-ratio:1;background-color:var(--light);border-radius:50%;transform-origin:50% 50%;rotate:calc(1deg * var(--deg));transform:translate(-50%,-50%);animation:lang-sparkle calc(100s / var(--duration)) linear calc(0s / var(--duration)) infinite;opacity:.8}
-@keyframes lang-sparkle{to{width:1px;transform:translate(1600%,-50%)}}
-.lang-flag{position:relative;z-index:2;width:16px;height:16px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
-.lang-flag svg{width:100%;height:100%;display:block}
-.lang-flag-en{display:none}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label{background-color:#262c33;border:1px solid var(--accent);border-bottom:0}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label::before{box-shadow:0 .6rem 1.4rem -1rem rgba(66,131,164,.75)}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label .lang-cont-icon{overflow:visible;background-image:radial-gradient(circle at 50% 0%,#5aa2c4 0%,var(--primary) 100%);border:1px solid var(--warm);border-bottom:0;transform:translateX(calc(var(--knob) + var(--gap) * 2))}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-flag-ka{display:none}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-flag-en{display:flex}
-.lang-toggle-cont:has(.lang-toggle-input:checked) .lang-toggle-label .lang-cont-icon .lang-sparkle{z-index:-1;background-color:var(--warm);animation:lang-sparkle-checked calc(100s / var(--duration)) linear calc(10s / var(--duration)) infinite}
-@keyframes lang-sparkle-checked{to{width:1.5px;transform:translate(2600%,-50%)}}
-
-/*
-From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/wet-cobra-49
-MIT License, Copyright (c) mrhyddenn
-*/
-.gb-scrolldown-btn{background:transparent;border:0;padding:0 0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.gb-scrolldown{--color:var(--warm);--sizeX:30px;--sizeY:50px;position:relative;width:var(--sizeX);height:var(--sizeY);margin-left:calc(var(--sizeX) / 2);border:calc(var(--sizeX) / 10) solid var(--color);border-radius:50px;box-sizing:border-box;margin-bottom:16px;cursor:pointer}
-.gb-scrolldown::before{content:"";position:absolute;bottom:30px;left:50%;width:6px;height:6px;margin-left:-3px;background-color:var(--color);border-radius:100%;animation:gb-scrolldown-anim 2s infinite;box-sizing:border-box;box-shadow:0px -5px 3px 1px #2a547066}
-@keyframes gb-scrolldown-anim{0%{opacity:0;height:6px}40%{opacity:1;height:10px}80%{transform:translate(0,20px);height:10px;opacity:0}100%{height:3px;opacity:0}}
-.gb-chevrons{padding:6px 0 0 0;margin-left:-3px;margin-top:48px;width:30px;display:flex;flex-direction:column;align-items:center}
-.gb-chevrondown{margin-top:-6px;position:relative;border:solid var(--color);border-width:0 3px 3px 0;display:inline-block;width:10px;height:10px;transform:rotate(45deg)}
-.gb-chevrondown:nth-child(odd){animation:gb-pulse54012 500ms ease infinite alternate}
-.gb-chevrondown:nth-child(even){animation:gb-pulse54012 500ms ease infinite alternate 250ms}
-@keyframes gb-pulse54012{from{opacity:0}to{opacity:.5}}
-
-.nav{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;top:0;left:0;width:100%;z-index:5;background:rgba(47,47,55,.86);backdrop-filter:blur(12px)}.brand{font-size:15px;letter-spacing:.08em;font-weight:700;color:var(--text);white-space:nowrap}.navlinks{display:flex;align-items:center;gap:24px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#d6d6de}.navlinks a:hover,.textlink:hover{color:var(--warm)}
-
-/* Hero background */
-.hero{min-height:92vh;padding:160px 5vw 70px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--bg) url('./photos/DJI_20261221144701_0061_D.jpg') center/cover}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
-.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(47,47,55,.95) 0%,rgba(47,47,55,.76) 52%,rgba(47,47,55,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 52%)}
-.hero > :not(.hero-video):not(.hero-scrim){position:relative;z-index:2}
-.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#2f2f37;background:var(--warm);display:inline-block;padding:6px 12px;width:fit-content;font-weight:700;margin-bottom:24px}.hero h1{font-size:clamp(54px,12vw,170px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin:0;max-width:1100px;color:#ffffff}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:45px;max-width:1000px}.hero-bottom p{max-width:360px;color:#e0e0e6;font-size:14px;line-height:1.7;margin:0}
-
-/* Brands / Clients logo strip */
-.brands-strip{
-  padding:26px 5vw;
-  background:#282830;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.brands-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px 30px;
-  flex-wrap:wrap;
-}
-.brand-logo-item{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  height:52px;
-  flex:1 1 95px;
-  max-width:155px;
-  overflow:visible;
-}
-.brand-logo{
-  display:block;
-  max-height:40px;
-  max-width:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  opacity:.55;
-  transform:scale(var(--logo-scale, 1));
-  transition:opacity .28s ease,filter .28s ease,transform .28s ease;
-  user-select:none;
-}
-.brand-logo--light{
-  mix-blend-mode:screen;
-  filter:grayscale(1) brightness(.85);
-}
-.brand-logo-item:hover .brand-logo--light{
-  opacity:1;
-  filter:grayscale(1) brightness(1.3);
-  transform:scale(calc(var(--logo-scale, 1) * 1.07));
-}
-.brand-logo--dark-on-white{
-  mix-blend-mode:screen;
-  filter:grayscale(1) invert(1) contrast(1.8) brightness(.82);
-}
-.brand-logo-item:hover .brand-logo--dark-on-white{
-  opacity:1;
-  filter:grayscale(1) invert(1) contrast(2) brightness(1.35);
-  transform:scale(calc(var(--logo-scale, 1) * 1.07));
-}
-
-section{padding:110px 5vw;background:var(--bg)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:24px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase;font-weight:700}.section-head h2{font-size:clamp(36px,6vw,76px);letter-spacing:-.04em;font-weight:500;margin:12px 0 0;color:var(--text)}.section-note{font-size:12px;color:var(--muted);max-width:260px;line-height:1.6}
-.work-disclaimer{
-  margin:14px 0 0;
-  font-size:11.5px;
-  line-height:1.65;
-  color:var(--muted);
-  max-width:680px;
-}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid #595966;background:transparent;color:#d6d6de;border-radius:30px;padding:9px 15px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s ease}.filter.active,.filter:hover{background:var(--accent);color:#ffffff;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.work{position:relative;min-height:340px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.work:nth-child(3n){grid-column:1/-1;min-height:460px}.work img{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block;filter:brightness(.82);transition:transform .7s,filter .7s}.work:hover img{transform:scale(1.035);filter:brightness(1)}.work-info{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end;padding:12px 16px;background:rgba(47,47,55,.86);backdrop-filter:blur(8px);border:1px solid var(--line)}.work-title{font-size:clamp(20px,3vw,34px);letter-spacing:-.04em;color:#ffffff;font-weight:500}.work-type{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);font-weight:700}
-
-/* Company highlight accordion cards with blurred preview + center View Video overlay */
-.company-card{grid-column:1/-1;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
-.company-card:nth-child(3n){min-height:0}
-.company-card:hover,.company-card.is-open{border-color:var(--warm);box-shadow:0 0 0 1px rgba(255,255,179,.22),0 14px 30px rgba(0,0,0,.28)}
-.company-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:transparent;border:0;color:#ffffff;cursor:pointer;text-align:left}
-.company-toggle-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.company-name{font-size:clamp(20px,2.8vw,30px);font-weight:500;letter-spacing:-.02em;color:#ffffff}
-.company-pill{font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,179,.12);border:1px solid var(--warm);color:var(--warm);font-weight:700}
-.company-toggle-right{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;flex-shrink:0}
-.company-arrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--warm);transition:transform .3s ease,background .25s ease,color .25s ease}
-.company-card.is-open .company-arrow{transform:rotate(180deg);background:var(--warm);color:#2f2f37;border-color:var(--warm)}
-
-.company-panel{display:block;position:relative;max-height:460px;overflow:hidden;padding:0 24px 24px;border-top:1px solid var(--line);transition:max-height .6s ease}
-.company-widget-inner{transition:filter .4s ease,transform .4s ease;filter:blur(10px) brightness(.72);pointer-events:none;user-select:none}
-.company-blur-overlay{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(circle at center,rgba(47,47,55,.28) 0%,rgba(47,47,55,.68) 100%);
-  cursor:pointer;
-  transition:opacity .35s ease,visibility .35s ease;
-}
-.company-overlay-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:14px 28px;
-  border-radius:999px;
-  border:1.5px solid var(--warm);
-  background:rgba(47,47,55,.92);
-  color:var(--warm);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  cursor:pointer;
-  box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,179,.2);
-  backdrop-filter:blur(10px);
-  transition:transform .2s ease,background .2s ease,color .2s ease;
-}
-.company-overlay-btn:hover{
-  transform:scale(1.05);
-  background:var(--warm);
-  color:#2f2f37;
-}
-.company-card.is-open .company-panel{max-height:3500px}
-.company-card.is-open .company-widget-inner{filter:none;pointer-events:auto;user-select:auto}
-.company-card.is-open .company-blur-overlay{opacity:0;visibility:hidden;pointer-events:none}
-
-/* Elfsight Instagram Feed color alignment for #2f2f37 dark theme */
-.company-panel .eapps-instagram-feed-header-user-info-username,
-.company-panel .eapps-instagram-feed-header-user-info-name,
-.company-panel .eapps-instagram-feed-header-user-info-bio,
-.company-panel .eapps-instagram-feed-header-user-info-stats-item-value,
-.company-panel [class*="Header"] [class*="username"],
-.company-panel [class*="Header"] [class*="name"],
-.company-panel [class*="Header"] [class*="bio"],
-.company-panel [class*="Header"] a,
-.company-panel [class*="Header"] span {
-  color: #ffffff !important;
-}
-.company-panel .eapps-instagram-feed-header-user-info-stats-item-label,
-.company-panel [class*="Header"] [class*="label"] {
-  color: var(--muted) !important;
-}
-
-/* Horizontal 1-Line Chronological Experience Track — Rounded cards */
-#experience{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#282830}
-.journey{margin-top:0;padding-top:0;border-top:0}
-.journey-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.journey-head h3{margin:6px 0 0;font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.03em;color:#ffffff}
-.journey-hint{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.h-timeline-wrap{position:relative;overflow-x:auto;padding:24px 8px 28px;scrollbar-width:thin;scrollbar-color:var(--accent) #26262d}
-.h-timeline-wrap::-webkit-scrollbar{height:6px}
-.h-timeline-wrap::-webkit-scrollbar-track{background:#26262d}
-.h-timeline-wrap::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
-.h-timeline{position:relative;display:grid;grid-template-columns:repeat(12,minmax(235px,1fr));grid-template-rows:1fr auto 1fr;column-gap:16px;align-items:center;min-width:max-content;padding:12px 0}
-.h-timeline::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,var(--line) 0%,var(--accent) 55%,var(--warm) 100%);z-index:0}
-.h-node{position:relative;display:flex;flex-direction:column;align-items:center;z-index:1}
-.h-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.h-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.35)}
-.h-node.is-current .h-card{border-color:var(--warm);border-radius:18px;background:linear-gradient(160deg,#393d45 0%,#2d323a 100%);box-shadow:0 0 0 1px rgba(255,255,179,.22)}
-.h-year-row{grid-row:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;position:relative}
-.h-dot{width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid #8c8c8c;box-shadow:0 0 0 5px var(--bg);transition:all .25s ease}
-.h-node.is-current .h-dot{background:var(--warm);border-color:var(--warm);box-shadow:0 0 0 5px rgba(255,255,179,.18),0 0 14px rgba(255,255,179,.75)}
-.h-date{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:700;white-space:nowrap}
-.h-top-slot{grid-row:1;align-self:end;margin-bottom:10px}
-.h-bot-slot{grid-row:3;align-self:start;margin-top:10px}
-.h-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.cat-icon{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#26262e;color:#ffffff;flex-shrink:0}
-.cat-icon svg{width:13px;height:13px;display:block}
-.cat-icon--hotel{color:var(--warm);border-color:rgba(255,255,179,.35);background:rgba(255,255,179,.08)}
-.cat-icon--marketing{color:#7cc2e6;border-color:rgba(66,131,164,.55);background:rgba(66,131,164,.18)}
-.cat-icon--creative{color:#ffffff;border-color:#686875;background:#3e3e49}
-.cat-icon--dining{color:var(--warm);border-color:#6b6b54;background:rgba(255,255,179,.06)}
-.h-role{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#ffffff;line-height:1.35}
-.h-org{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
-.h-badge{display:inline-block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--warm);border-radius:999px;color:#2f2f37;background:var(--warm);font-weight:700}
-
-.current-strip{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.current-box{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--accent);border-radius:18px;background:linear-gradient(120deg,rgba(66,131,164,.22) 0%,var(--card) 70%)}
-.current-box-left{display:flex;align-items:center;gap:13px}
-.current-box-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm);font-weight:700}
-.current-box-role{font-size:14px;font-weight:600;color:#ffffff;margin-top:4px}
-.current-box-org{font-size:12px;color:var(--muted)}
-.live-pill{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#2f2f37;font-weight:700;white-space:nowrap;background:var(--warm);border-radius:999px;padding:6px 10px}
-.live-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-
-/* Equipment / Gear Section */
-#gear{background:var(--bg)}
-.gear-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
-.gear-card{
-  position:relative;
-  aspect-ratio:1/1;
-  background:#ffffff;
-  border:1px solid var(--line);
-  border-radius:20px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease;
-}
-.gear-card:hover{
-  border-color:var(--warm);
-  transform:translateY(-4px);
-  box-shadow:0 16px 34px rgba(0,0,0,.35);
-}
-.gear-img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:24px;
-  display:block;
-  transition:transform .45s ease,filter .38s ease;
-}
-.gear-card:hover .gear-img{
-  transform:scale(1.08);
-  filter:blur(6px) brightness(.45);
-}
-.gear-overlay{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:24px;
-  background:rgba(20,20,25,.68);
-  backdrop-filter:blur(6px);
-  opacity:0;
-  transform:translateY(14px);
-  transition:opacity .35s ease,transform .35s ease;
-}
-.gear-card:hover .gear-overlay,
-.gear-card:focus-within .gear-overlay{
-  opacity:1;
-  transform:translateY(0);
-}
-.gear-category{
-  font-size:10px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--warm);
-  font-weight:700;
-  margin-bottom:10px;
-}
-.gear-name{
-  font-size:17px;
-  line-height:1.3;
-  color:#ffffff;
-  font-weight:500;
-  margin:0 0 8px;
-}
-.gear-desc{
-  font-size:12px;
-  line-height:1.5;
-  color:#d6d6de;
-  margin:0;
-}
-
-/* Refined Contact Section */
-.contact{padding-bottom:75px;border-top:1px solid var(--line)}
-.contact h2{
-  font-size:clamp(34px,5.2vw,68px);
-  letter-spacing:-.03em;
-  line-height:1.08;
-  font-weight:500;
-  margin:18px 0 42px;
-  max-width:980px;
-  color:#ffffff;
-}
-.contact-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-bottom:24px;
-}
-.contact-card{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:22px 24px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
-}
-a.contact-card:hover{
-  border-color:var(--warm);
-  transform:translateY(-3px);
-  box-shadow:0 12px 26px rgba(0,0,0,.3);
-}
-.contact-icon{
-  width:46px;
-  height:46px;
-  border-radius:12px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  background:rgba(255,255,179,.08);
-  border:1px solid rgba(255,255,179,.3);
-  color:var(--warm);
-}
-.contact-icon svg{width:20px;height:20px;display:block}
-.contact-card-label{
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--muted);
-  margin-bottom:5px;
-}
-.contact-card-value{
-  font-size:15px;
-  color:#ffffff;
-  font-weight:500;
-  word-break:break-word;
-}
-.contact-socials{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  padding-top:24px;
-  border-top:1px solid var(--line);
-}
-.social-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 20px;
-  border-radius:999px;
-  border:1px solid var(--line);
-  background:var(--card);
-  color:#ffffff;
-  font-size:11px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  transition:all .22s ease;
-}
-.social-pill svg{width:17px;height:17px;display:block;flex-shrink:0}
-.social-pill:hover{
-  border-color:var(--warm);
-  background:var(--warm);
-  color:#2f2f37;
-  transform:translateY(-2px);
-}
-.social-pill--wa:hover{
-  border-color:#25D366;
-  background:#25D366;
-  color:#111b21;
-}
-
-.footer{padding:22px 5vw;border-top:1px solid var(--line);background:#282830;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-
-/* Mobile Responsive Improvements */
-@media(max-width:1024px){
-  .gear-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:900px){
-  .contact-grid{grid-template-columns:1fr}
-}
-@media(max-width:700px){
-  .nav{height:64px;padding:0 16px}
-  .brand{font-size:13px;letter-spacing:.06em}
-  .navlinks{gap:10px;font-size:9.5px}
-  .navlinks a:nth-child(1),.navlinks a:nth-child(2){display:none}
-  .lang-toggle-cont{--knob:22px;gap:5px}
-  .lang-code{font-size:8px;letter-spacing:.06em}
-  .lang-flag{width:13px;height:13px}
-
-  section{padding:68px 18px}
-  .hero{min-height:82vh;padding:120px 18px 48px}
-  .hero-video{display:none}
-  .eyebrow{font-size:9px;letter-spacing:.16em;margin-bottom:18px}
-  .hero h1{font-size:clamp(46px,13vw,68px);line-height:.95}
-  .hero-bottom{display:block;margin-top:28px}
-  .hero-bottom p{font-size:13.5px;line-height:1.65}
-  .gb-scrolldown-btn{margin-top:24px}
-  .gb-scrolldown{margin-left:0}
-
-  .brands-strip{padding:22px 18px}
-  .brands-inner{gap:20px 24px;justify-content:center}
-  .brand-logo-item{flex:0 0 calc(25% - 18px);max-width:96px;height:34px}
-  .brand-logo{max-height:28px}
-
-  .section-head{display:block;margin-bottom:28px}
-  .section-note{margin-top:12px;max-width:100%}
-  .work-disclaimer{font-size:11px}
-  .filters{gap:7px;margin-bottom:20px}
-  .filter{padding:8px 12px;font-size:9.5px}
-
-  .grid{grid-template-columns:1fr;gap:14px}
-  .work:nth-child(3n){grid-column:auto;min-height:320px}
-  .work{min-height:280px}
-  .company-card,.company-card:nth-child(3n){grid-column:1/-1;min-height:0}
-  .company-toggle{padding:16px 14px;gap:10px}
-  .company-name{font-size:18px}
-  .company-cta{display:none}
-  .company-panel{padding:0 10px 14px;max-height:360px}
-  .company-overlay-btn{padding:12px 22px;font-size:11px}
-
-  /* Vertical timeline layout on mobile */
-  .journey-hint{display:none}
-  .h-timeline-wrap{overflow-x:visible;padding:8px 0 12px}
-  .h-timeline{
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    width:100%;
-    gap:0;
-    padding:4px 0 4px 22px;
-    align-items:stretch;
-  }
-  .h-timeline::before{
-    left:6px;
-    right:auto;
-    top:0;
-    bottom:0;
-    width:2px;
-    height:auto;
-    transform:none;
-    background:linear-gradient(180deg,var(--line) 0%,var(--accent) 55%,var(--warm) 100%);
-  }
-  .h-year-row{
-    display:flex;
-    flex-direction:row;
-    align-items:center;
-    gap:10px;
-    padding:14px 0 6px;
-    justify-content:flex-start;
-  }
-  .h-year-row .h-dot{
-    position:absolute;
-    left:-21px;
-    width:10px;
-    height:10px;
-    box-shadow:0 0 0 4px var(--bg);
-  }
-  .h-node.is-current.h-year-row .h-dot{
-    box-shadow:0 0 0 4px rgba(255,255,179,.2),0 0 10px rgba(255,255,179,.7);
-  }
-  .h-top-slot,.h-bot-slot{
-    align-self:stretch;
-    margin:0 0 8px 0;
-  }
-  .h-card{border-radius:14px;padding:13px 14px}
-
-  .current-strip{grid-template-columns:1fr;margin-top:20px}
-  .current-box{padding:14px 16px}
-  .gear-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .gear-img{padding:16px}
-  .gear-name{font-size:14px}
-  .gear-desc{font-size:11px}
-  .contact-card{padding:18px 18px}
-  .social-pill{flex:1 1 calc(50% - 6px);justify-content:center}
-  .footer{gap:12px;flex-wrap:wrap;padding:20px 18px}
-}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
-</style>
 </head>
 <body>
 <div class="page-loader" id="pageLoader" aria-label="Loading">
@@ -625,32 +50,22 @@ a.contact-card:hover{
     <a href="#work" data-i18n="navWork">Selected work</a>
     <a href="#gear" data-i18n="navGear">Gear</a>
     <a href="#contact" data-i18n="navContact">Contact ↗</a>
-    <div class="lang-toggle-cont" title="Switch language: KA / EN">
-      <span class="lang-code" id="langCodeKa">KA</span>
-      <input class="lang-toggle-input" id="langToggle" name="langToggle" type="checkbox" checked aria-label="Toggle language between Georgian and English">
-      <label class="lang-toggle-label" for="langToggle">
-        <div class="lang-cont-icon">
-          <span style="--width:2;--deg:25;--duration:11" class="lang-sparkle"></span>
-          <span style="--width:1;--deg:100;--duration:18" class="lang-sparkle"></span>
-          <span style="--width:1;--deg:280;--duration:5" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:200;--duration:3" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:30;--duration:20" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:300;--duration:9" class="lang-sparkle"></span>
-          <span style="--width:1;--deg:250;--duration:4" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:210;--duration:8" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:100;--duration:9" class="lang-sparkle"></span>
-          <span style="--width:1;--deg:15;--duration:13" class="lang-sparkle"></span>
-          <span style="--width:1;--deg:75;--duration:18" class="lang-sparkle"></span>
-          <span style="--width:2;--deg:65;--duration:6" class="lang-sparkle"></span>
-          <span class="lang-flag lang-flag-ka" aria-hidden="true">
-            <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="12" width="6" height="20" fill="#e11d2a"/><rect y="7.5" width="30" height="5" fill="#e11d2a"/><path d="M5 2.5h2v2h2v2H7v2H5v-2H3v-2h2zm18 0h2v2h2v2h-2v2h-2v-2h-2v-2h2zM5 11.5h2v2h2v2H7v2H5v-2H3v-2h2zm18 0h2v2h2v2h-2v2h-2v-2h-2v-2h2z" fill="#e11d2a"/></svg>
-          </span>
-          <span class="lang-flag lang-flag-en" aria-hidden="true">
-            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4.5"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/></svg>
-          </span>
-        </div>
-      </label>
-      <span class="lang-code" id="langCodeEn">EN</span>
+    <div class="lang-dd" id="langDropdown">
+      <button type="button" class="lang-dd-btn" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
+        <svg class="lang-dd-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="langDropdownLabel">English</span>
+        <svg class="lang-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="lang-dd-menu" role="listbox" aria-label="Language selection">
+        <button type="button" class="lang-dd-item" data-lang="ka" role="option" aria-selected="false">
+          <span>ქართული</span>
+          <span class="lang-dd-check">✓</span>
+        </button>
+        <button type="button" class="lang-dd-item is-active" data-lang="en" role="option" aria-selected="true">
+          <span>English</span>
+          <span class="lang-dd-check">✓</span>
+        </button>
+      </div>
     </div>
   </nav>
 </header>
@@ -663,7 +78,7 @@ a.contact-card:hover{
   <div class="eyebrow" data-i18n="eyebrow">Photographer · Videographer · Visual storyteller</div>
   <h1 data-i18n="heroTitle">Frames<br>with feeling.</h1>
   <div class="hero-bottom">
-    <p data-i18n="heroDesc">Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.</p>
+    <p data-i18n="heroDesc">Creating visual stories through photography and a cinematic point of view.</p>
     <button type="button" class="gb-scrolldown-btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to explore">
       <div class="gb-scrolldown">
         <div class="gb-chevrons">
@@ -676,33 +91,38 @@ a.contact-card:hover{
 </section>
 
 <div class="brands-strip" aria-label="Brands I have worked with">
-  <div class="brands-inner">
-    <div class="brand-logo-item" title="Le Méridien Batumi">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:0.95" src="./photos/lemeridien.png" alt="Le Méridien Batumi">
-    </div>
-    <div class="brand-logo-item" title="Like House">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:2.1" src="./photos/Like House.png" alt="Like House">
-    </div>
-    <div class="brand-logo-item" title="Blue Sky Tower">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:2.2" src="./photos/Blue Sky Tower.png" alt="Blue Sky Tower">
-    </div>
-    <div class="brand-logo-item" title="Blue Sky Apart-hotel">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:1.15" src="./photos/Blue Sky Apart-hotel.png" alt="Blue Sky Apart-hotel">
-    </div>
-    <div class="brand-logo-item" title="Prime Residence">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:2.15" src="./photos/Prime Residence.png" alt="Prime Residence">
-    </div>
-    <div class="brand-logo-item" title="Element Fitness">
-      <img class="brand-logo brand-logo--light" style="--logo-scale:1.7" src="./photos/E Fittness.png" alt="Element Fitness">
-    </div>
-    <div class="brand-logo-item" title="Element Meals">
-      <img class="brand-logo brand-logo--dark-on-white" style="--logo-scale:1.25" src="./photos/E Meals.png" alt="Element Meals">
-    </div>
-    <div class="brand-logo-item" title="Horizon Group">
-      <img class="brand-logo brand-logo--dark-on-white" style="--logo-scale:1.15;border-radius:50%" src="./photos/Horizon Group.png" alt="Horizon Group">
-    </div>
-    <div class="brand-logo-item" title="SystemAir">
-      <img class="brand-logo brand-logo--dark-on-white" style="--logo-scale:0.95" src="./photos/SystemAir.png" alt="SystemAir">
+  <div class="logo-strip-wrapper">
+    <div class="logo-strip-grid">
+      <div class="brand-logo-item" title="Blue Sky Apart-hotel">
+        <img src="./photos/Blue Sky Apart-hotel.png" alt="Blue Sky Apart-hotel" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Blue Sky Tower">
+        <img src="./photos/Blue Sky Tower.png" alt="Blue Sky Tower" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Element Fitness">
+        <img src="./photos/E Fittness.png" alt="Element Fitness" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Element Meals">
+        <img src="./photos/E Meals.png" alt="Element Meals" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Horizon Group">
+        <img src="./photos/Horizon Group.png" alt="Horizon Group" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Le Méridien Batumi">
+        <img src="./photos/lemeridien.png" alt="Le Méridien Batumi" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Like House">
+        <img src="./photos/Like House.png" alt="Like House" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Prime Residence">
+        <img src="./photos/Prime Residence.png" alt="Prime Residence" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="Sama">
+        <img src="./photos/Sama.png" alt="Sama" loading="lazy">
+      </div>
+      <div class="brand-logo-item" title="SystemAir">
+        <img src="./photos/SystemAir.png" alt="SystemAir" loading="lazy">
+      </div>
     </div>
   </div>
 </div>
@@ -714,7 +134,6 @@ a.contact-card:hover{
     <h2><span data-i18n="workTitle">Selected work</span><span style="color:var(--warm)">.</span></h2>
     <p class="work-disclaimer" data-i18n="workDisclaimer">! All video and photo material from various social platforms is shot by me, and I have full rights to display and share it on this website.</p>
   </div>
-  <p class="section-note" data-i18n="workNote">A selection of visual projects, moments and stories. More work coming soon.</p>
 </div>
 <div class="filters"><button class="filter active" data-filter="all" data-i18n="filterAll">All work</button><button class="filter" data-filter="photo" data-i18n="filterPhoto">Photography</button><button class="filter" data-filter="film" data-i18n="filterFilm">Film & video</button><button class="filter" data-filter="construction" data-i18n="filterConstruction">Construction</button><button class="filter" data-filter="hotel" data-i18n="filterHotel">Hotels</button><button class="filter" data-filter="restaurant" data-i18n="filterRestaurant">Restaurants</button></div>
 <div class="grid" id="workGrid">
@@ -762,9 +181,8 @@ a.contact-card:hover{
         </span>
       </div>
       <div class="company-widget-inner">
-      <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
-<script src="https://elfsightcdn.com/platform.js" async></script>
-<div class="elfsight-app-4686131a-115a-4040-9826-d09824b2c068" data-elfsight-app-lazy></div>
+        <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+        <div class="elfsight-app-4686131a-115a-4040-9826-d09824b2c068" data-elfsight-app-lazy></div>
       </div>
     </div>
   </div>
@@ -997,6 +415,13 @@ a.contact-card:hover{
   <div class="kicker" data-i18n="contactKicker">03 / Contact</div>
   <h2 data-i18n="contactTitle">If you think your company needs me, then get in touch.</h2>
 
+  <div class="contact-cv-row">
+    <button type="button" id="openCvBtn" class="social-pill social-pill--cv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span data-i18n="cvBtn">CV / Resume</span>
+    </button>
+  </div>
+
   <div class="contact-grid">
     <a class="contact-card" href="mailto:gigiberidze@outlook.com">
       <span class="contact-icon" aria-hidden="true">
@@ -1047,6 +472,57 @@ a.contact-card:hover{
   </div>
 </section>
 </main>
+
+<!-- CV PopUp (Modal) -->
+<div id="cvModal" class="cv-modal" aria-hidden="true">
+  <div class="cv-modal-backdrop" id="cvBackdrop"></div>
+  <div id="cvModalContent" class="cv-modal-content compact" role="dialog" aria-modal="true" aria-label="CV Modal">
+    <div class="cv-modal-header">
+      <button id="cvBackBtn" class="cv-back-btn hidden" type="button">← უკან</button>
+      <span id="cvHeaderTitle" class="cv-header-title">CV / რეზიუმე</span>
+      <button id="closeCvBtn" class="cv-close-btn" type="button" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- ნაბიჯი 1: ენის არჩევა -->
+    <div id="cvStepLang" class="cv-step active">
+      <div class="cv-lang-body">
+        <h3>აირჩიეთ რეზიუმეს ენა</h3>
+        <p>Select resume language</p>
+        <div class="cv-lang-options">
+          <button id="selectGeoBtn" class="cv-lang-btn" type="button">
+            <span>ქართული (GEO)</span>
+            <span class="cv-badge">ნახვა + PDF</span>
+          </button>
+          <button id="selectEngBtn" class="cv-lang-btn disabled-style" type="button">
+            <span>English (ENG)</span>
+            <span class="cv-badge">მალე დაემატება</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ნაბიჯი 2: ქართული CV -->
+    <div id="cvStepGeo" class="cv-step">
+      <div class="cv-image-container">
+        <img src="./cv/Resume Gigi (Geo) Night.webp" alt="Gigi Beridze Resume (Georgian)" loading="lazy">
+      </div>
+      <div class="cv-modal-footer">
+        <a href="./cv/Resume Gigi (Geo) White.pdf" download="Resume Gigi (Geo) White.pdf" class="cv-download-btn">
+          PDF-ის ჩამოტვირთვა
+        </a>
+      </div>
+    </div>
+
+    <!-- ნაბიჯი 3: ინგლისური CV (ცარიელი) -->
+    <div id="cvStepEng" class="cv-step">
+      <div class="cv-empty-body">
+        <h3>English CV Coming Soon</h3>
+        <p>ინგლისურენოვანი რეზიუმე ამჟამად მზადების პროცესშია.<br>გთხოვთ იხილოთ ქართული ვერსია.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer class="footer"><span>© 2026 Gigi Beridze</span><span data-i18n="footerTag">All rights reserved.</span><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
 <script>
 const heroVideo=document.getElementById('heroVideo');
@@ -1056,12 +532,16 @@ const hideLoader=()=>{const l=document.getElementById('pageLoader');if(l)l.class
 window.addEventListener('load',()=>setTimeout(hideLoader,250));
 setTimeout(hideLoader,4000);
 const translations={
-  en:{navWork:'Selected work',navGear:'Gear',navContact:'Contact ↗',eyebrow:'Photographer · Videographer · Visual storyteller',heroTitle:'Frames<br>with feeling.',heroDesc:'Creating visual stories through photography, motion and a cinematic point of view. Based in Batumi, available worldwide.',scrollBtn:'Scroll ↓',workKicker:'01 / Portfolio',workTitle:'Selected work',workDisclaimer:'! All video and photo material from various social platforms is shot by me, and I have full rights to display and share it on this website.',workNote:'A selection of visual projects, moments and stories. More work coming soon.',filterAll:'All work',filterPhoto:'Photography',filterFilm:'Film & video',filterConstruction:'Construction',filterHotel:'Hotels',filterRestaurant:'Restaurants',featuredWorksTitle:'Featured works',typeFeatured:'Selected',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'View videos',hideVideos:'Hide videos',typeRestaurant:'Restaurants ↗',typeConstruction:'Construction ↗',typeHotel:'Hotels ↗',journeyKicker:'Career Trajectory',journeyTitle:'Work experience',journeyHint:'Scroll horizontally →',currentBadge:'Current',curLabel1:'Current Role · Since May 2025',curLabel2:'Current Role · Since Dec 2025',d1:'2021–2022',r1:'Administrator',d2:'2022–2023',r2:'Reception Administrator',d3:'2023',r3:'Senior Reception Admin',d4:'2023–2024',r4:'Assistant Manager / Reception',d5:'2024',r5:'Marketing Coordinator (Intern)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'Marketing Manager',d8:'2024–2025',r8:'Marketing / Content Creator',d9:'2025–2026',r9:'Content Creator',d10:'2026',r10:'Photo / Videographer',d11:'May 2025 – Now',r11:'Photo / Videographer',d12:'Dec 2025 – Now',r12:'Videographer',gearKicker:'02 / Equipment',gearTitle:'My gear',gearNote:'Hover over each item to see the equipment I use on shoots.',gearCamCat:'Camera',gearDroneCat:'Drone',gearMicCat:'Microphone',gearMicDesc:'Wireless Audio System',gearStabCat:'Stabilizer',gearStabDesc:'3-Axis Gimbal Stabilizer',contactKicker:'03 / Contact',contactTitle:'If you think your company needs me, then get in touch.',labelEmail:'Email',labelPhone:'Phone',labelAddress:'Location',addressValue:'Batumi, Adjara',footerTag:'All rights reserved.',backTop:'Back to top ↑'},
-  ka:{navWork:'რჩეული ნამუშევრები',navGear:'ტექნიკა',navContact:'კონტაქტი ↗',eyebrow:'ფოტოგრაფი · ვიდეოგრაფი · ვიზუალური მთხრობელი',heroTitle:'კადრები<br>ემოციით.',heroDesc:'ვქმნი ვიზუალურ ისტორიებს ფოტოგრაფიის, მოძრაობისა და კინემატოგრაფიული ხედვის გზით. ბათუმიდან, ხელმისაწვდომი მსოფლიოში.',scrollBtn:'ჩასქროლე ↓',workKicker:'01 / პორტფოლიო',workTitle:'რჩეული ნამუშევრები',workDisclaimer:'! ყველა ვიდეო თუ ფოტო მასალა, სხვა და სხვა სოციალური პლატფორმებიდან, არის ჩემი გადაღებული და მაქვს სრული უფლება, საიტზე განთავსების და თქვენზე გაზიარების.',workNote:'ვიზუალური პროექტების, მომენტებისა და ისტორიების შერჩევა. მალე დაემატება.',filterAll:'ყველა',filterPhoto:'ფოტოგრაფია',filterFilm:'ვიდეო',filterConstruction:'მშენებლობა',filterHotel:'სასტუმროები',filterRestaurant:'რესტორნები',featuredWorksTitle:'რჩეული ნამუშევრები',typeFeatured:'რჩეული',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'ვიდეოების ნახვა',hideVideos:'დამალვა',typeRestaurant:'რესტორნები ↗',typeConstruction:'მშენებლობა ↗',typeHotel:'სასტუმროები ↗',journeyKicker:'გამოცდილების ხაზი',journeyTitle:'სამსახურეობრივი გამოცდილება',journeyHint:'გადასქროლე ჰორიზონტალურად →',currentBadge:'აქტიური',curLabel1:'აქტიური · 2025 მაისიდან',curLabel2:'აქტიური · 2025 დეკემბრიდან',d1:'2021–2022',r1:'ადმინისტრატორი',d2:'2022–2023',r2:'ადმინისტრატორი / რესეფშენი',d3:'2023',r3:'უფროსი ადმინისტრატორი',d4:'2023–2024',r4:'ასისტენტ მენეჯერი / რესეფშენი',d5:'2024',r5:'მარკეტინგის კოორდინატორი (სტაჟირება)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'მარკეტინგის მენეჯერი',d8:'2024–2025',r8:'მარკეტინგი / კონტენტ კრეატორი',d9:'2025–2026',r9:'კონტენტ კრეატორი',d10:'2026',r10:'ფოტო / ვიდეოგრაფი',d11:'2025 მაისი – დღემდე',r11:'ფოტო / ვიდეოგრაფი',d12:'2025 დეკემბერი – დღემდე',r12:'ვიდეოგრაფი',gearKicker:'02 / ტექნიკა',gearTitle:'ჩემი ტექნიკა',gearNote:'მიიტანე მაუსი ფოტოებზე, რომ ნახო ტექნიკა, რომლითაც ვმუშაობ.',gearCamCat:'კამერა',gearDroneCat:'დრონი',gearMicCat:'მიკროფონი',gearMicDesc:'უსადენო აუდიო სისტემა',gearStabCat:'სტაბილიზატორი',gearStabDesc:'3-ღერძიანი სტაბილიზატორი',contactKicker:'03 / კონტაქტი',contactTitle:'თუ ფიქრობ, რომ შენს კომპანიას ვჭირდები, მაშინ დამიკავშირდი.',labelEmail:'ელ-ფოსტა',labelPhone:'ტელეფონი',labelAddress:'მისამართი',addressValue:'ბათუმი, აჭარა',footerTag:'დაცულია ყველა საავტორო უფლება.',backTop:'ზემოთ ასვლა ↑'}
+  en:{navWork:'Selected work',navGear:'Gear',navContact:'Contact ↗',eyebrow:'Photographer · Videographer · Visual storyteller',heroTitle:'Frames<br>with feeling.',heroDesc:'Creating visual stories through photography and a cinematic point of view.',scrollBtn:'Scroll ↓',workKicker:'01 / Portfolio',workTitle:'Selected work',workDisclaimer:'! All video and photo material from various social platforms is shot by me, and I have full rights to display and share it on this website.',filterAll:'All work',filterPhoto:'Photography',filterFilm:'Film & video',filterConstruction:'Construction',filterHotel:'Hotels',filterRestaurant:'Restaurants',featuredWorksTitle:'Featured works',typeFeatured:'Selected',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'View videos',hideVideos:'Hide videos',typeRestaurant:'Restaurants ↗',typeConstruction:'Construction ↗',typeHotel:'Hotels ↗',journeyKicker:'Career Trajectory',journeyTitle:'Work experience',journeyHint:'Scroll horizontally →',currentBadge:'Current',curLabel1:'Current Role · Since May 2025',curLabel2:'Current Role · Since Dec 2025',d1:'2021–2022',r1:'Administrator',d2:'2022–2023',r2:'Reception Administrator',d3:'2023',r3:'Senior Reception Admin',d4:'2023–2024',r4:'Assistant Manager / Reception',d5:'2024',r5:'Marketing Coordinator (Intern)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'Marketing Manager',d8:'2024–2025',r8:'Marketing / Content Creator',d9:'2025–2026',r9:'Content Creator',d10:'2026',r10:'Photo / Videographer',d11:'May 2025 – Now',r11:'Photo / Videographer',d12:'Dec 2025 – Now',r12:'Videographer',gearKicker:'02 / Equipment',gearTitle:'My gear',gearNote:'Hover over each item to see the equipment I use on shoots.',gearCamCat:'Camera',gearDroneCat:'Drone',gearMicCat:'Microphone',gearMicDesc:'Wireless Audio System',gearStabCat:'Stabilizer',gearStabDesc:'3-Axis Gimbal Stabilizer',contactKicker:'03 / Contact',contactTitle:'If you think your company needs me, then get in touch.',labelEmail:'Email',labelPhone:'Phone',labelAddress:'Location',addressValue:'Batumi, Adjara',cvBtn:'CV / Resume',footerTag:'All rights reserved.',backTop:'Back to top ↑'},
+  ka:{navWork:'რჩეული ნამუშევრები',navGear:'ტექნიკა',navContact:'კონტაქტი ↗',eyebrow:'ფოტოგრაფი · ვიდეოგრაფი · ვიზუალური მთხრობელი',heroTitle:'კადრები<br>ემოციით.',heroDesc:'ვქმნი ვიზუალურ ისტორიებს ფოტოგრაფიის და კინემატოგრაფიული ხედვის გზით.',scrollBtn:'ჩასქროლე ↓',workKicker:'01 / პორტფოლიო',workTitle:'რჩეული ნამუშევრები',workDisclaimer:'! ყველა ვიდეო თუ ფოტო მასალა, სხვა და სხვა სოციალური პლატფორმებიდან, არის ჩემი გადაღებული და მაქვს სრული უფლება, საიტზე განთავსების და თქვენზე გაზიარების.',filterAll:'ყველა',filterPhoto:'ფოტოგრაფია',filterFilm:'ვიდეო',filterConstruction:'მშენებლობა',filterHotel:'სასტუმროები',filterRestaurant:'რესტორნები',featuredWorksTitle:'რჩეული ნამუშევრები',typeFeatured:'რჩეული',leMeridienTitle:'Le Méridien Batumi',likeHouseTitle:'Like House',viewVideos:'ვიდეოების ნახვა',hideVideos:'დამალვა',typeRestaurant:'რესტორნები ↗',typeConstruction:'მშენებლობა ↗',typeHotel:'სასტუმროები ↗',journeyKicker:'გამოცდილების ხაზი',journeyTitle:'სამსახურეობრივი გამოცდილება',journeyHint:'გადასქროლე ჰორიზონტალურად →',currentBadge:'აქტიური',curLabel1:'აქტიური · 2025 მაისიდან',curLabel2:'აქტიური · 2025 დეკემბრიდან',d1:'2021–2022',r1:'ადმინისტრატორი',d2:'2022–2023',r2:'ადმინისტრატორი / რესეფშენი',d3:'2023',r3:'უფროსი ადმინისტრატორი',d4:'2023–2024',r4:'ასისტენტ მენეჯერი / რესეფშენი',d5:'2024',r5:'მარკეტინგის კოორდინატორი (სტაჟირება)',d6:'2024–2025',r6:'Advertiser',d7:'2024–2025',r7:'მარკეტინგის მენეჯერი',d8:'2024–2025',r8:'მარკეტინგი / კონტენტ კრეატორი',d9:'2025–2026',r9:'კონტენტ კრეატორი',d10:'2026',r10:'ფოტო / ვიდეოგრაფი',d11:'2025 მაისი – დღემდე',r11:'ფოტო / ვიდეოგრაფი',d12:'2025 დეკემბერი – დღემდე',r12:'ვიდეოგრაფი',gearKicker:'02 / ტექნიკა',gearTitle:'ჩემი ტექნიკა',gearNote:'მიიტანე მაუსი ფოტოებზე, რომ ნახო ტექნიკა, რომლითაც ვმუშაობ.',gearCamCat:'კამერა',gearDroneCat:'დრონი',gearMicCat:'მიკროფონი',gearMicDesc:'უსადენო აუდიო სისტემა',gearStabCat:'სტაბილიზატორი',gearStabDesc:'3-ღერძიანი სტაბილიზატორი',contactKicker:'03 / კონტაქტი',contactTitle:'თუ ფიქრობ, რომ შენს კომპანიას ვჭირდები, მაშინ დამიკავშირდი.',labelEmail:'ელ-ფოსტა',labelPhone:'ტელეფონი',labelAddress:'მისამართი',addressValue:'ბათუმი, აჭარა',cvBtn:'CV / რეზიუმე',footerTag:'დაცულია ყველა საავტორო უფლება.',backTop:'ზემოთ ასვლა ↑'}
 };
-const langToggle=document.getElementById('langToggle');
-const langCodeKa=document.getElementById('langCodeKa');
-const langCodeEn=document.getElementById('langCodeEn');
+
+let currentLang='en';
+const langDropdown=document.getElementById('langDropdown');
+const langDropdownBtn=document.getElementById('langDropdownBtn');
+const langDropdownLabel=document.getElementById('langDropdownLabel');
+const langDropdownItems=document.querySelectorAll('.lang-dd-item');
+
 const updateCompanyCtas=isEn=>{
   const dict=translations[isEn?'en':'ka'];
   document.querySelectorAll('.company-card').forEach(card=>{
@@ -1076,7 +556,7 @@ const toggleCompanyCard=card=>{
   const isOpen=card.classList.toggle('is-open');
   const btn=card.querySelector('.company-toggle');
   if(btn)btn.setAttribute('aria-expanded',isOpen?'true':'false');
-  updateCompanyCtas(langToggle.checked);
+  updateCompanyCtas(currentLang==='en');
 };
 document.querySelectorAll('.company-toggle').forEach(btn=>{
   btn.addEventListener('click',()=>toggleCompanyCard(btn.closest('.company-card')));
@@ -1094,15 +574,99 @@ document.querySelectorAll('.company-blur-overlay').forEach(overlay=>{
     }
   });
 });
-const applyLang=isEn=>{
-  const dict=translations[isEn?'en':'ka'];
-  document.documentElement.lang=isEn?'en':'ka';
-  langCodeKa.classList.toggle('is-active',!isEn);
-  langCodeEn.classList.toggle('is-active',isEn);
+
+const applyLang=lang=>{
+  currentLang=lang==='ka'?'ka':'en';
+  const isEn=currentLang==='en';
+  const dict=translations[currentLang];
+  document.documentElement.lang=currentLang;
+  if(langDropdownLabel)langDropdownLabel.textContent=isEn?'English':'ქართული';
+  langDropdownItems.forEach(item=>{
+    const active=item.dataset.lang===currentLang;
+    item.classList.toggle('is-active',active);
+    item.setAttribute('aria-selected',active?'true':'false');
+  });
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[k])el.innerHTML=dict[k]});
   updateCompanyCtas(isEn);
 };
-langToggle.addEventListener('change',()=>applyLang(langToggle.checked));
-applyLang(langToggle.checked);
+
+if(langDropdownBtn&&langDropdown){
+  langDropdownBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const isOpen=langDropdown.classList.toggle('is-open');
+    langDropdownBtn.setAttribute('aria-expanded',isOpen?'true':'false');
+  });
+  langDropdownItems.forEach(item=>{
+    item.addEventListener('click',()=>{
+      applyLang(item.dataset.lang);
+      langDropdown.classList.remove('is-open');
+      langDropdownBtn.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('click',e=>{
+    if(!langDropdown.contains(e.target)){
+      langDropdown.classList.remove('is-open');
+      langDropdownBtn.setAttribute('aria-expanded','false');
+    }
+  });
+}
+applyLang('en');
+
+/* CV PopUp logic */
+const openCvBtn=document.getElementById('openCvBtn');
+const closeCvBtn=document.getElementById('closeCvBtn');
+const cvBackBtn=document.getElementById('cvBackBtn');
+const cvBackdrop=document.getElementById('cvBackdrop');
+const cvModal=document.getElementById('cvModal');
+const cvModalContent=document.getElementById('cvModalContent');
+const cvHeaderTitle=document.getElementById('cvHeaderTitle');
+const cvStepLang=document.getElementById('cvStepLang');
+const cvStepGeo=document.getElementById('cvStepGeo');
+const cvStepEng=document.getElementById('cvStepEng');
+const selectGeoBtn=document.getElementById('selectGeoBtn');
+const selectEngBtn=document.getElementById('selectEngBtn');
+
+const showCvStep=step=>{
+  cvStepLang.classList.remove('active');
+  cvStepGeo.classList.remove('active');
+  cvStepEng.classList.remove('active');
+  if(step==='lang'){
+    cvStepLang.classList.add('active');
+    cvModalContent.classList.add('compact');
+    cvBackBtn.classList.add('hidden');
+    cvHeaderTitle.textContent='CV / რეზიუმე';
+  }else if(step==='geo'){
+    cvStepGeo.classList.add('active');
+    cvModalContent.classList.remove('compact');
+    cvBackBtn.classList.remove('hidden');
+    cvHeaderTitle.textContent='რეზიუმე (ქართული)';
+  }else if(step==='eng'){
+    cvStepEng.classList.add('active');
+    cvModalContent.classList.add('compact');
+    cvBackBtn.classList.remove('hidden');
+    cvHeaderTitle.textContent='Resume (English)';
+  }
+};
+const openCvModal=()=>{
+  showCvStep('lang');
+  cvModal.classList.add('active');
+  cvModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+};
+const closeCvModal=()=>{
+  cvModal.classList.remove('active');
+  cvModal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+};
+if(openCvBtn)openCvBtn.addEventListener('click',openCvModal);
+if(closeCvBtn)closeCvBtn.addEventListener('click',closeCvModal);
+if(cvBackdrop)cvBackdrop.addEventListener('click',closeCvModal);
+if(cvBackBtn)cvBackBtn.addEventListener('click',()=>showCvStep('lang'));
+if(selectGeoBtn)selectGeoBtn.addEventListener('click',()=>showCvStep('geo'));
+if(selectEngBtn)selectEngBtn.addEventListener('click',()=>showCvStep('eng'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&cvModal.classList.contains('active'))closeCvModal();
+});
 </script>
-</body></html>
+</body>
+</html>

@@ -794,8 +794,8 @@ a.contact-card:hover{
   .gb-scrolldown-btn{margin-top:24px}
   .gb-scrolldown{margin-left:0}
 
-  .brands-strip{padding:24px 16px}
-  {grid-template-columns:repeat(2, 1fr);gap:1.logo-strip-grid8px 20px}
+ .brands-strip{padding:24px 16px}
+  .logo-strip-grid{grid-template-columns:repeat(2, 1fr);gap:18px 20px}
   .brand-logo-item{height:48px}
   .brand-logo-item img{max-height:38px}
 
@@ -881,3 +881,56 @@ a.contact-card:hover{
   .footer{gap:12px;flex-wrap:wrap;padding:20px 18px}
 }
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+/* =========================================
+   Apple-style Smooth Scroll Reveal Animations
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger delays (თანმიმდევრული გამოჩენა) */
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* Hero-ს ტექსტები გვერდის გახსნისას */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(4px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Accessibility: თუ მომხმარებელს გათიშული აქვს ანიმაციები სისტემაში */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

@@ -224,15 +224,15 @@ MIT License, Copyright (c) mrhyddenn
 }
 .brand-logo-item{
   width:100%;
-  height:60px;
+  height:78px;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:6px 10px;
+  padding:4px 8px;
 }
 .brand-logo-item img{
   max-width:100%;
-  max-height:48px;
+  max-height:66px;
   width:auto;
   height:auto;
   object-fit:contain;
@@ -246,6 +246,19 @@ MIT License, Copyright (c) mrhyddenn
   opacity:1;
   transform:scale(1.08);
 }
+
+/* ახალი ლოგოების ზომის გასწორება */
+.brand-logo-item[title="Gala"] img,
+.brand-logo-item[title="GWM"] img,
+.brand-logo-item[title="Oasis"] img {
+  transform: scale(0.7);
+}
+.brand-logo-item[title="Gala"]:hover img,
+.brand-logo-item[title="GWM"]:hover img,
+.brand-logo-item[title="Oasis"]:hover img {
+  transform: scale(0.76);
+}
+
 
 
 section{padding:110px 5vw;background:var(--bg)}
@@ -782,7 +795,7 @@ a.contact-card:hover{
   .gb-scrolldown{margin-left:0}
 
   .brands-strip{padding:24px 16px}
-  .logo-strip-grid{grid-template-columns:repeat(2, 1fr);gap:18px 20px}
+  {grid-template-columns:repeat(2, 1fr);gap:1.logo-strip-grid8px 20px}
   .brand-logo-item{height:48px}
   .brand-logo-item img{max-height:38px}
 
@@ -792,7 +805,13 @@ a.contact-card:hover{
   .filters{gap:7px;margin-bottom:20px}
   .filter{padding:8px 12px;font-size:9.5px}
 
-  .grid{grid-template-columns:1fr;gap:14px}
+  .logo-strip-grid{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:28px 32px;
+  align-items:center;
+  justify-items:center;
+}
   .work:nth-child(3n){grid-column:auto;min-height:320px}
   .work{min-height:280px}
   .company-card,.company-card:nth-child(3n){grid-column:1/-1;min-height:0;max-width:100%;box-sizing:border-box}

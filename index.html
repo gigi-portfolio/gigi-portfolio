@@ -531,7 +531,7 @@
       <button id="closeCvBtn" class="cv-close-btn" type="button" aria-label="Close">&times;</button>
     </div>
 
-    <!-- ნაბიჯი 1: ენის არჩევა -->
+ <!-- ნაბიჯი 1: ენის არჩევა -->
     <div id="cvStepLang" class="cv-step active">
       <div class="cv-lang-body">
         <h3>აირჩიეთ რეზიუმეს ენა</h3>
@@ -541,9 +541,9 @@
             <span>ქართული (GEO)</span>
             <span class="cv-badge">ნახვა + PDF</span>
           </button>
-          <button id="selectEngBtn" class="cv-lang-btn disabled-style" type="button">
+          <button id="selectEngBtn" class="cv-lang-btn" type="button">
             <span>English (ENG)</span>
-            <span class="cv-badge">მალე დაემატება</span>
+            <span class="cv-badge">View + PDF</span>
           </button>
         </div>
       </div>
@@ -555,28 +555,12 @@
         <img src="./cv/Resume Gigi (Geo) Night.webp" alt="Gigi Beridze Resume (Georgian)" loading="lazy">
       </div>
       <div class="cv-modal-footer">
-        <!--
-        From Uiverse.io by nazar-gavrylyk - https://uiverse.io/nazar-gavrylyk/evil-dragon-24
-        MIT License, Copyright (c) nazar-gavrylyk (Nazar)
-        -->
         <div class="gb-dl-container">
           <label class="gb-dl-label" id="cvDownloadLabel">
             <input type="checkbox" class="gb-dl-input" id="cvDownloadCheck" />
             <span class="gb-dl-circle">
-              <svg
-                class="gb-dl-icon"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.5"
-                  d="M12 19V5m0 14-4-4m4 4 4-4"
-                ></path>
+              <svg class="gb-dl-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"></path>
               </svg>
               <span class="gb-dl-square"></span>
             </span>
@@ -587,15 +571,27 @@
       </div>
     </div>
 
-    <!-- ნაბიჯი 3: ინგლისური CV (ცარიელი) -->
+    <!-- ნაბიჯი 3: ინგლისური CV -->
     <div id="cvStepEng" class="cv-step">
-      <div class="cv-empty-body">
-        <h3>English CV Coming Soon</h3>
-        <p>ინგლისურენოვანი რეზიუმე ამჟამად მზადების პროცესშია.<br>გთხოვთ იხილოთ ქართული ვერსია.</p>
+      <div class="cv-image-container">
+        <img src="./cv/Resume Gigi (ENG) Dark copy.webp" alt="Gigi Beridze Resume (English)" loading="lazy">
+      </div>
+      <div class="cv-modal-footer">
+        <div class="gb-dl-container">
+          <label class="gb-dl-label" id="cvDownloadLabelEng">
+            <input type="checkbox" class="gb-dl-input" id="cvDownloadCheckEng" />
+            <span class="gb-dl-circle">
+              <svg class="gb-dl-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"></path>
+              </svg>
+              <span class="gb-dl-square"></span>
+            </span>
+            <p class="gb-dl-title" data-i18n="cvDownloadBtn">Download now</p>
+            <p class="gb-dl-title" data-i18n="cvDownloaded">Downloaded</p>
+          </label>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
 <footer class="footer"><span>© 2026 Gigi Beridze</span><span data-i18n="footerTag">All rights reserved.</span><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
 <script>
@@ -700,7 +696,9 @@ const cvStepEng=document.getElementById('cvStepEng');
 const selectGeoBtn=document.getElementById('selectGeoBtn');
 const selectEngBtn=document.getElementById('selectEngBtn');
 const cvDownloadCheck=document.getElementById('cvDownloadCheck');
+const cvDownloadCheckEng=document.getElementById('cvDownloadCheckEng');
 let cvDownloadTimer=null;
+let cvDownloadTimerEng=null;
 
 const showCvStep=step=>{
   cvStepLang.classList.remove('active');
@@ -718,7 +716,7 @@ const showCvStep=step=>{
     cvHeaderTitle.textContent='რეზიუმე (ქართული)';
   }else if(step==='eng'){
     cvStepEng.classList.add('active');
-    cvModalContent.classList.add('compact');
+    cvModalContent.classList.remove('compact');
     cvBackBtn.classList.remove('hidden');
     cvHeaderTitle.textContent='Resume (English)';
   }
@@ -734,7 +732,9 @@ let closeCvModal=()=>{
   cvModal.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
   clearTimeout(cvDownloadTimer);
+  clearTimeout(cvDownloadTimerEng);
   if(cvDownloadCheck)cvDownloadCheck.checked=false;
+  if(cvDownloadCheckEng)cvDownloadCheckEng.checked=false;
 };
 if(openCvBtn)openCvBtn.addEventListener('click',openCvModal);
 if(closeCvBtn)closeCvBtn.addEventListener('click',closeCvModal);
@@ -742,6 +742,7 @@ if(cvBackdrop)cvBackdrop.addEventListener('click',closeCvModal);
 if(cvBackBtn)cvBackBtn.addEventListener('click',()=>showCvStep('lang'));
 if(selectGeoBtn)selectGeoBtn.addEventListener('click',()=>showCvStep('geo'));
 if(selectEngBtn)selectEngBtn.addEventListener('click',()=>showCvStep('eng'));
+
 if(cvDownloadCheck){
   cvDownloadCheck.addEventListener('change',()=>{
     if(!cvDownloadCheck.checked){
@@ -758,6 +759,24 @@ if(cvDownloadCheck){
     },3600);
   });
 }
+
+if(cvDownloadCheckEng){
+  cvDownloadCheckEng.addEventListener('change',()=>{
+    if(!cvDownloadCheckEng.checked){
+      clearTimeout(cvDownloadTimerEng);
+      return;
+    }
+    cvDownloadTimerEng=setTimeout(()=>{
+      const link=document.createElement('a');
+      link.href='./cv/Resume Gigi (ENG) White.pdf';
+      link.download='Resume Gigi (ENG) White.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    },3600);
+  });
+}
+
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&cvModal.classList.contains('active'))closeCvModal();
 });
